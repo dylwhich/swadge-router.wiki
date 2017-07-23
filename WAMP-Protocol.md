@@ -211,3 +211,30 @@ To set individual lights differently:
     ]
 }
 ```
+
+## RPC Calls
+
+### `game.<id>.join_mode()`
+
+Must be implemented by any game that would like exclusive control over badges that join it. The game should return a json object with at least one of `sequence` and `location`. If `sequence` is set, it should be a string of button presses to watch for (*u*p, *d*own, *l*eft, *r*ight, *b*, *a*, *s*tart, or s*e*lect)
+
+Examples:
+
+All badges in the location `panels1` will automatically join the game:
+```
+{ "location": "panels1" }
+```
+
+Any badge that enters the key sequence Up, Up, Down, Down, Left, Right, Left, Right, B, A, Select, and Start will join the game:
+```
+{ "sequence": "uuddlrlrbaes" }
+```
+
+Any badge that either enters the key sequence Up, Left, Down, Right or is in the `concerts` location will automatically join the game:
+```
+{
+    "sequence": "uldr",
+    "location": "concerts"
+}
+```
+
