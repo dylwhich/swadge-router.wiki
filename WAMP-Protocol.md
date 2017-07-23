@@ -6,122 +6,71 @@ All messages will use the WAMP realm `swadges`
 
 These are topics that games can subscribe to.
 
-### `badge.<id>.button.press`
+### `badge.<id>.button.press(button, badge_id=...)`
+
+### `badge.<id>.button.release(button, badge_id=...)`
+
+### `badge.<id>.location(name, source, badge_id=...)`
+* *location*: The name of the badge's current location
+* *source*: The source used to determine the location. values are `ir`, `find`, and `station` for infrared (vive) tracking, FIND WiFi signal strength tracking, and connected access point, respectively.
+
+### `badge.<id>.low_battery(voltage, badge_id=...)`
+Could be triggered when the badge's battery is low. Voltage could be approximated
+
+### `badge.<id>.scan(timestamp, stations, badge_id=...`
+
+_*Note*: You should use `badge.<id>.location` instead of subscribing to this topic directly_. This topic is mainly for internal use and might not be exposed to external games.
+
+`stations` format:
 ```
-{
-    "badge_id": 12345678,
-    "button": "a"
-}
+[
+    {
+        "bssid": "0a:b1:2c:d3:4e",
+        "rssi": -93,
+        "channel": 11
+    }, {
+        "bssid": "5f:06:71:28:93",
+        "rssi": -108,
+        "channel": 3
+    }
+]
 ```
 
-### `badge.<id>.button.release`
-```
-{
-    "badge_id": 12345678,
-    "button": "<a|b|start|select|up|down|left|right>"
-}
-```
-
-### `badge.<id>.location`
-```
-{
-    "badge_id": 12345678,
-    "location": "<location-name>",
-    "source": "<ir|find|station>"
-}
-```
-
-### `badge.<id>.low_battery`
-```
-{
-    "badge_id": 12345678,
-    "voltage": 255
-```
-
-### `badge.<id>.scan`
-
-_*Note*: You should use `badge.<id>.location` instead of subscribing to this topic directly_. This topic is mainly for internal might not be exposed to external games.
-
-```
-{
-    "badge_id": 12345678,
-    "timestamp": 1500000000,
-    "stations": [
-        {
-            "bssid": "0a:b1:2c:d3:4e",
-            "rssi": -93,
-            "channel": 11
-        }, {
-            "bssid": "5f:06:71:28:93",
-            "rssi": -108,
-            "channel": 3
-        }
-    ]
-```
-
-### `location.<name>.occupants`
+### `location.<name>.occupants(count, location=...)`
 
 Indicates the number of badges currently considered to be at the named location.
 
-```
-{
-    "location": "<name>",
-    "count": 42
-}
-```
 
 ## Public Publishable Topics
 
 These are topics to which games may publish, and will be handled by the server.
 
-### `badge.<id>.lights_simple`
+### `badge.<id>.lights_static(rgb_1, rgb_2, rgb_3, rgb_4)`
 
 Sets each light on the badge to a single, static color. Each color should be an html-style numeric color value, i.e. 8 bits per color, 0xrrggbb format.
 
-```
-[<rgb>, <rgb>, <rgb>, <rgb>]
-```
-
-### `badge.<id>.lights`
+### `badge.<id>.lights(mode, **kwargs)`
 _*Note*: This part is not finalized!_ This hasn't been added to the firmware yet, so it may change and is open to comments and suggestions.
 
-```
-{
-    "mode": "<static|blink|fade|rssi|rainbow|return>",
-    ...
-}
-```
+Mode may be: `static`, `blink`, `fade`, `rssi`, `rainbow`, or `return`. Each of these modes has their own options and is described in more detail below.
 
 #### `static` mode
 
 To set all lights simultaneously:
 ```
-{
-    "mode": "static",
-    "duration": <null|int(0..4095)>,
-    "color": 0x00ffff
-}
+badge.<id>.lights("static", color=0x00ffff, duration=<0..4095>)
 ```
 
 If duration is omitted, the lights will remain in that state until reset.
 
 To set individual lights differently:
 ```
-{
-    "mode": "static",
-    "lights": [
-        {
-            "color": 0xff00ff
-        }, {
-            "duration": 1500,
-            "color": 0x00ff00,
-        }, {
-            "duration": 1500,
-            "color": 0xffffff,
-        },
-        null
-    ]
-}
+badge.<id>.lights("static", lights=[
+    {"color": 0xff00ff},
+    {"duration": 150, "color": 0x00ff00},
+    {"duration": 1500, "color" 0xffffff},
+    null
+])
 ```
 
 If an individual light is set to `null`, it will be unaffected by this update.
@@ -131,39 +80,30 @@ If an individual light is set to `null`, it will be unaffected by this update.
 To set all lights simultaneously:
 
 ```
-{
-    "cycles": <int(0..255)>,
-    "speed": <int(0..15)>,
-    "color_a": 0xff0000,
-    "color_b": 0x00ff00
-}
+badge.<id>.lights("blink", color_a=0xff0000, color_b=0x00ff00, speed=<0..15>, cycles=<0..255>);
 ```
 
 To set individual lights differently:
 ```
-{
-    "mode": "blink",
-    "lights": [
-        {
-            "color_a": 0xff00ff,
-            "color_b": 0x00ff00,
-            "cycles": 120,
-            "speed": 5
-        }, {
-            "color_a": 0x00ff00,
-            "color_b": 0x0000ff,
-            "cycles": 240,
-            "speed": 10
-        },
-        null, {
-            "color_a": 0xff0000,
-            "color_b": 0x000000,
-            "cycles": 24,
-            "speed": 1
-        },
-        null
-    ]
-}
+badge.<id>.lights("static", lights=[
+    {
+        "color_a": 0xff00ff,
+        "color_b": 0x00ff00,
+        "cycles": 120,
+        "speed": 5
+    }, {
+        "color_a": 0x00ff00,
+        "color_b": 0x0000ff,
+        "cycles": 240,
+        "speed": 10
+    },
+    null, {
+        "color_a": 0xff0000,
+        "color_b": 0x000000,
+        "cycles": 24,
+        "speed": 1
+    }
+])
 ```
 
 If an individual light is set to `null`, it will be unaffected by this update.
@@ -177,38 +117,29 @@ Fade has the exact same syntax as blink.
 To set all lights:
 
 ```
-{
-    "mode": "rssi",
-    "duration": <int(0..65535)>,
-    "update": true,
-    "min": <int(-128..127)>,
-    "max": <int(-128..127)>,
-    "intensity": <int(0..255)>
-}
+badge.<id>.lights("rssi", duration=<0..65535>, update=true, min=<-128..127>, max=<-128..127>, intensity=<0..255>)
 ```
 
 To set individual lights differently:
 
 ```
-{
-    "mode": "rssi",
-    "lights": [
-        {
-            "duration": <int(0..65535)>,
-            "update": true,
-            "min": <int(-128..127)>,
-            "max": <int(-128..127)>,
-            "intensity": <int(0..255)>
-        }, {
-            "duration": 1024,
-            "update": false,
-            "min": -128,
-            "max": 0,
-            "intensity": 255,
-        },
-        null,
-        null
-    ]
+badge.<id>.lights("rssi", lights=[
+    {
+        "duration": <int(0..65535)>,
+        "update": true,
+        "min": <int(-128..127)>,
+        "max": <int(-128..127)>,
+        "intensity": <int(0..255)>
+    }, {
+        "duration": 1024,
+        "update": false,
+        "min": -128,
+        "max": 0,
+        "intensity": 255,
+    },
+    null,
+    null
+]
 }
 ```
 
