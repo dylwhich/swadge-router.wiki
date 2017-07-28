@@ -19,7 +19,7 @@ Could be triggered when the badge's battery is low. Voltage could be approximate
 
 ### `badge.<id>.scan(timestamp, stations, badge_id=...`
 
-_*Note*: You should use `badge.<id>.location` instead of subscribing to this topic directly_. This topic is mainly for internal use and might not be exposed to external games.
+_**Note**: You should use `badge.<id>.location` instead of subscribing to this topic directly_. This topic is mainly for internal use and might not be exposed to external games.
 
 `stations` format:
 ```
@@ -50,7 +50,7 @@ These are topics to which games may publish, and will be handled by the server.
 Sets each light on the badge to a single, static color. Each color should be an html-style numeric color value, i.e. 8 bits per color, 0xrrggbb format.
 
 ### `badge.<id>.lights(mode, **kwargs)`
-_*Note*: This part is not finalized!_ This hasn't been added to the firmware yet, so it may change and is open to comments and suggestions.
+_**Note**: This part is not finalized!_ This hasn't been added to the firmware yet, so it may change and is open to comments and suggestions.
 
 Mode may be: `static`, `blink`, `fade`, `rssi`, `rainbow`, or `return`. Each of these modes has their own options and is described in more detail below.
 
@@ -145,12 +145,12 @@ badge.<id>.lights("rssi", lights=[
 
 ### `badge.<id>.text(text, style=...)`
 
-_*Note*: This is only available for supporters or upgraded badges._ This should be used for supplemental info, but shouldn't be necessary for the normal function of your game.
+_**Note**: This is only available for supporters or upgraded badges._ This should be used for supplemental info, but shouldn't be necessary for the normal function of your game.
 
 The exact behavior of this and other screen-related functions is not yet fully defined; please ask if you have any questions or ideas. There may possibly be restrictions on the length of `text`, and `style` will likely have some option for scrolling at the least, and possibly others.
 
 ### `badge.<id>.request_scan()`
-_*Note*: This is for internal use._
+_**Note**: This is for internal use._
 
 Requests that the badge begin a WiFi scan and post its results to the server.
 
@@ -160,7 +160,7 @@ Requests that the badge begin a WiFi scan and post its results to the server.
 
 A game should call this function if it requires exclusive control over badges that have either entered an area or entered the given key sequence. At least one of `sequence` and `location` should be provided; if both are specified, either one is sufficient to cause a join.
 
-If `sequence` is set, it should be a string of button presses to watch for (*u*p, *d*own, *l*eft, *r*ight, *b*, *a*, *s*tart, or s*e*lect). If `location` is set, 
+If `sequence` is set, it should be a string of button presses to watch for (**u**p, **d**own, **l**eft, **r**ight, **b**, **a**, **s**tart, or s**e**lect). If `location` is set, 
 
 Examples:
 
