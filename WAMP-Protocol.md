@@ -149,6 +149,11 @@ _*Note*: This is only available for supporters or upgraded badges. This should b
 
 The exact behavior of this and other screen-related functions is not yet fully defined; please ask if you have any questions or ideas. There may possibly be restrictions on the length of `text`, and `style` will likely have some option for scrolling at the least, and possibly others.
 
+### `badge.<id>.request_scan()`
+_*Note*: This is for internal use._
+
+Requests that the badge begin a WiFi scan and post its results to the server.
+
 ## RPC Calls
 
 ### `game.register(game_id, sequence=..., location=...)`
