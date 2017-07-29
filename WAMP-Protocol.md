@@ -40,6 +40,9 @@ _**Note**: You should use `badge.<id>.location` instead of subscribing to this t
 
 Indicates the number of badges currently considered to be at the named location.
 
+### `game.request_register()`
+
+Sent to games to indicate that they should call `game.register()`. Probably means the server restarted or something.
 
 ## Public Publishable Topics
 
