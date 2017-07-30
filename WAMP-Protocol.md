@@ -40,6 +40,14 @@ _**Note**: You should use `badge.<id>.location` instead of subscribing to this t
 
 Indicates the number of badges currently considered to be at the named location.
 
+### `game.<name>.player.join(badge_id=...)`
+
+Sent to games to indicate that the specified player has joined the game. The game should then register for this badge's button press events if needed.
+
+### `game.<name>.player.leave(badge_id=...)`
+
+Sent to games to indicate that the specified player is no longer joined to the game. The game must un-register for any of this badge's events and stop sending updates to it. It _may_ reset the lights to a static 'off' state before doing so.
+
 ### `game.request_register()`
 
 Sent to games to indicate that they should call `game.register()`. Probably means the server restarted or something.
@@ -47,6 +55,10 @@ Sent to games to indicate that they should call `game.register()`. Probably mean
 ## Public Publishable Topics
 
 These are topics to which games may publish, and will be handled by the server.
+
+### `game.kick(game_id=..., badge_id=...)`
+
+Published from a game to indicate that the specified badge should be removed from the game, if it is currently joined to it. This will be followed by a `game.<game_id>.player.kick()` publish from the server.
 
 ### `badge.<id>.lights_static(rgb_1, rgb_2, rgb_3, rgb_4)`
 
