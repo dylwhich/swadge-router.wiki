@@ -17,8 +17,8 @@ Games can also publish statistics and achievements. There are global statistics 
 
 # Documentation
 
-* [WAMP Protocol](../WAMP-Protocol)
-* [Wire Protocol](../Wire-Protocol)
+* [WAMP Protocol](WAMP-Protocol)
+* [Wire Protocol](Wire-Protocol)
 
 # Example Projects
 
