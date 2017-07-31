@@ -171,6 +171,12 @@ Requests that the badge begin a WiFi scan and post its results to the server.
 
 ## RPC Calls
 
+### `badge.<id>.find_closest(count=1, percentile=0)`
+
+Attempts to find the badge's closest neighbors. If `count` is nonzero, it will return a list of up to `count` badge IDs, sorted by those approximately closest to the badge. If `percentile` is nonzero, it will return the top `percentile` of closest badges. If both are nonzero, the top `percentile` up to `count` will be returned. The call will return immediately upon finding `count` badges, or after `0.5` seconds.
+
+For example, `badge.123.find_closest(count=10)` could return a list of any length from 0 to 10. `badge.123.find_closest(count=100)` would likely return a much smaller list after timing out.
+
 ### `game.register(game_id, sequence=..., location=...)`
 
 A game should call this function if it requires exclusive control over badges that have either entered an area or entered the given key sequence. At least one of `sequence` and `location` should be provided; if both are specified, either one is sufficient to cause a join.
