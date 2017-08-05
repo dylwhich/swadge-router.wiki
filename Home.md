@@ -23,3 +23,4 @@ Games can also publish statistics and achievements. There are global statistics 
 # Example Projects
 
 * [Python](https://github.com/magfest/swadge-game-python)
+* [Javascript](https://github.com/magfest/panels-swadge-poller) (not pretty and in progress)
