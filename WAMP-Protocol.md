@@ -36,6 +36,10 @@ _**Note**: You should use `badge.<id>.location` instead of subscribing to this t
 ]
 ```
 
+### `badges.new(badge_id)`
+
+Indicates that a previously unknown badge has been found. To get a list of all badges, see the RPC procedure `badges.list()`.
+
 ### `location.<name>.occupants(count, location=...)`
 
 Indicates the number of badges currently considered to be at the named location.
@@ -200,3 +204,18 @@ Any badge that either enters the key sequence Up, Left, Down, Right or is in the
 game.register("my_game", sequence="uldr", location="concerts")
 ```
 
+### `badges.list()`
+
+Returns a list of all known badge IDs:
+
+```
+[
+    176062085577944,
+    125834763270125,
+    787630307432507,
+    127852307437308,
+    134875308918703,
+    ...,
+    758475307158427
+]
+```
