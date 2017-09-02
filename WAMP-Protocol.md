@@ -162,9 +162,11 @@ badge.<id>.lights("rssi", lights=[
 }
 ```
 
-### `badge.<id>.text(text, style=...)`
+### `badge.<id>.text(x, y, text, style=...)`
 
 _**Note**: This is only available for supporters or upgraded badges._ This should be used for supplemental info, but shouldn't be necessary for the normal function of your game.
+
+If style is set to 1, large text will be used. If style is set to 0, small text will be used.
 
 The exact behavior of this and other screen-related functions is not yet fully defined; please ask if you have any questions or ideas. There may possibly be restrictions on the length of `text`, and `style` will likely have some option for scrolling at the least, and possibly others.
 
